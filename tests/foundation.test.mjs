@@ -14,3 +14,11 @@ test("template contains no populated server secrets", () => {
   const env = readFileSync(".env.example","utf8");
   for (const key of ["SUPABASE_SECRET_KEY","OPENAI_API_KEY","PAYPAL_CLIENT_SECRET","PAYPAL_WEBHOOK_ID"]) assert.ok(env.split(/\r?\n/).includes(key+"="));
 });
+
+test("Supabase connection foundation is present without committed credentials", () => {
+  const pkg = JSON.parse(readFileSync("package.json","utf8"));
+  assert.ok(pkg.dependencies["@supabase/supabase-js"]);
+  assert.ok(pkg.dependencies["@supabase/ssr"]);
+  for (const path of ["utils/supabase/client.ts","utils/supabase/server.ts","utils/supabase/proxy.ts","proxy.ts","app/api/supabase-health/route.ts"]) assert.ok(existsSync(path),path);
+  assert.ok(readFileSync("utils/supabase/proxy.ts","utf8").includes("auth.getClaims()"));
+});

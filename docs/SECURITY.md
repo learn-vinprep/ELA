@@ -1,6 +1,6 @@
-# Phase 1 security boundaries and future implementation
+# Security boundaries and future implementation
 
-This release exposes only public demo content and a minimal health response. No credentials, authentication, role authorization, payments, AI processing or user records exist. Dashboard URLs do not grant permissions. Do not collect student data until the following controls are implemented and verified.
+This release exposes only public demo content and a minimal health response. Supabase SSR client helpers and session refresh are available when configured, but no enrollment or login UI, protected user records, role authorization, payments or AI processing exist. Dashboard URLs do not grant permissions. Do not collect student data until the following controls are implemented and verified.
 
 - Integrate Supabase Auth with server-side session verification, secure session handling, email verification, password reset and staff MFA.
 - Assign roles server-side; prevent self-elevation. Enforce row-level policies for student ownership, verified parent-child relationships, and teacher assignments. Verify authorization on every sensitive route and action.
@@ -9,4 +9,4 @@ This release exposes only public demo content and a minimal health response. No 
 - Review US children's privacy and parental consent obligations, retention, deletion, school agreements, AI provider processing, and accessibility before enrollment.
 - Review dependency advisories, lock dependencies, run production build and smoke tests, configure monitoring, security headers and abuse protections before public launch. Noindex is not access control.
 
-No live integrations are enabled in Phase 1.
+The Supabase connection diagnostic does not authorize any user. See SUPABASE.md. Disable public signups in the Supabase dashboard until the enrollment and RLS controls are ready.

@@ -21,3 +21,7 @@ References:
 - https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/
 - https://www.hostinger.com/support/how-to-select-the-node-js-version-for-your-application/
 - https://nextjs.org/docs/app/getting-started/deploying
+
+## Supabase connection foundation
+
+See [SUPABASE.md](SUPABASE.md) for the two public variables and connection smoke test. The application still builds without credentials; account enrollment is not enabled.

@@ -17,3 +17,7 @@ Use Node.js 22 and npm. Run `npm install`, `npm run dev`, then open http://local
 Phase 1 has no user registration, authentication, database, AI calls, payments or student records. Preview roles are not security roles. Do not use this release for real student information. Search indexing is disabled during development. The text wordmark uses brand colors; replace with the approved official logo asset when available.
 
 See [Hostinger deployment](docs/HOSTINGER.md) and [security roadmap](docs/SECURITY.md).
+
+## Supabase connection foundation
+
+See [Supabase setup](docs/SUPABASE.md). SSR helpers and a connection diagnostic at /api/supabase-health are available; enrollment remains closed. Configure the public project URL and publishable key in Hostinger, not in GitHub.
