@@ -12,7 +12,12 @@ Target: learn-vinprep.com. Test on a Hostinger temporary domain first. Existing 
 
 If you see only Deploys to root directory public_html, stop: that is not the intended managed runtime setup. A successful Git copy is not a successful Next.js build.
 
+## Hostinger Turbopack CSS build failures
+
+The production build script uses `next build --webpack` to avoid the documented Hostinger Next.js 16 Turbopack/PostCSS runtime incompatibility. Keep the hPanel build command `npm run build` so it invokes that script. Node.js 22.x, runtime Node.js, root ./ and output .next stay unchanged. If a new build fails, inspect the first error and full build log rather than changing credentials or recreating the site.
+
 References:
+- https://www.hostinger.com/support/how-to-fix-next-js-16-turbopack-build-errors-on-hostinger/
 - https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/
 - https://www.hostinger.com/support/how-to-select-the-node-js-version-for-your-application/
 - https://nextjs.org/docs/app/getting-started/deploying

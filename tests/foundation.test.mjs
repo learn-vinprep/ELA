@@ -6,7 +6,7 @@ test("all required application entry points exist", () => {
 });
 test("package exposes runtime and verification commands", () => {
   const pkg = JSON.parse(readFileSync("package.json","utf8"));
-  assert.equal(pkg.scripts.build,"next build");
+  assert.equal(pkg.scripts.build,"next build --webpack");
   assert.equal(pkg.scripts.start,"next start");
   assert.equal(pkg.private,true);
 });
