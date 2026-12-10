@@ -25,3 +25,7 @@ See [Supabase setup](docs/SUPABASE.md). SSR helpers and a connection diagnostic 
 ## Identity database migration
 
 See [database setup and RLS smoke tests](docs/DATABASE.md). Apply the migration manually in the selected US project. Enrollment remains closed.
+
+## Phase 5 invitation-only account access
+
+See [AUTHENTICATION.md](docs/AUTHENTICATION.md) for provider configuration, manual test-user provisioning, MFA and recovery. Public signup remains closed. Protected dashboards show only RLS-authorized student records; other learning features remain previews.

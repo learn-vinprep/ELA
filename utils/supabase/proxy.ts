@@ -1,12 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "./config";
+import { authCookieOptions } from "./cookie-options";
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({request});
   const config = getSupabaseConfig();
-  if (!config) return response;
+  if (!config) { response.headers.set("Cache-Control","private, no-store"); return response; }
   const supabase = createServerClient(config.url,config.key,{
+    cookieOptions: authCookieOptions,
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(cookiesToSet, cacheHeaders) {

@@ -22,3 +22,12 @@ test("Supabase connection foundation is present without committed credentials", 
   for (const path of ["utils/supabase/client.ts","utils/supabase/server.ts","utils/supabase/proxy.ts","proxy.ts","app/api/supabase-health/route.ts"]) assert.ok(existsSync(path),path);
   assert.ok(readFileSync("utils/supabase/proxy.ts","utf8").includes("auth.getClaims()"));
 });
+
+test("invitation-only authentication source and protected routes exist",()=>{
+  for (const path of ["app/auth/actions.ts","app/auth/confirm/page.tsx","app/auth/mfa/page.tsx","app/auth/set-password/page.tsx","app/dashboard/[role]/page.tsx","lib/auth.ts","docs/AUTHENTICATION.md"]) assert.ok(existsSync(path),path);
+  const actions=readFileSync("app/auth/actions.ts","utf8");
+  assert.ok(!actions.includes(".signUp("));
+  assert.ok(actions.includes("challengeAndVerify"));
+  const auth=readFileSync("lib/auth.ts","utf8");
+  assert.ok(auth.includes("auth.getUser()") && auth.includes("auth.getClaims()") && auth.includes('account.aal !== "aal2"'));
+});

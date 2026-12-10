@@ -12,3 +12,5 @@ This release exposes only public demo content and a minimal health response. Sup
 The Supabase connection diagnostic does not authorize any user. See SUPABASE.md. Disable public signups in the Supabase dashboard until the enrollment and RLS controls are ready.
 
 The initial identity migration now exists in GitHub; it is not automatically applied to the hosted database. See [DATABASE.md](DATABASE.md) for setup, access policy, and testing. Public signup must remain disabled at the provider and app.
+
+Phase 5 adds server-only invite/password/recovery/MFA flows and protected read-only dashboards. See AUTHENTICATION.md for the remaining live configuration and end-to-end tests. No public signup or automatic privileged provisioning is implemented.
