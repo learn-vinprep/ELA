@@ -21,3 +21,7 @@ See [Hostinger deployment](docs/HOSTINGER.md) and [security roadmap](docs/SECURI
 ## Supabase connection foundation
 
 See [Supabase setup](docs/SUPABASE.md). SSR helpers and a connection diagnostic at /api/supabase-health are available; enrollment remains closed. Configure the public project URL and publishable key in Hostinger, not in GitHub.
+
+## Identity database migration
+
+See [database setup and RLS smoke tests](docs/DATABASE.md). Apply the migration manually in the selected US project. Enrollment remains closed.

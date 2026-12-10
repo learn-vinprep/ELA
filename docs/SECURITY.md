@@ -10,3 +10,5 @@ This release exposes only public demo content and a minimal health response. Sup
 - Review dependency advisories, lock dependencies, run production build and smoke tests, configure monitoring, security headers and abuse protections before public launch. Noindex is not access control.
 
 The Supabase connection diagnostic does not authorize any user. See SUPABASE.md. Disable public signups in the Supabase dashboard until the enrollment and RLS controls are ready.
+
+The initial identity migration now exists in GitHub; it is not automatically applied to the hosted database. See [DATABASE.md](DATABASE.md) for setup, access policy, and testing. Public signup must remain disabled at the provider and app.
